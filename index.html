@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#6C47FF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TalabaWork">
+<meta name="description" content="O'zbekistondagi talabalar uchun ish platformasi #1">
+<meta property="og:title" content="TalabaWork — Talabalar uchun ish">
+<meta property="og:description" content="4500+ vakansiya. Ish qidir yoki ish ber!">
+<meta property="og:type" content="website">
+<title>TalabaWork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+:root{
+  --p:#6C47FF;--p2:#8B6FFF;--pl:#EEE9FF;
+  --g:#22C55E;--gl:#DCFCE7;
+  --o:#F97316;--ol:#FEF3E2;
+  --r:#EF4444;--rl:#FEE2E2;
+  --b:#3B82F6;--bl:#EFF6FF;
+  --y:#EAB308;--yl:#FEF9C3;
+  --tx:#1A1A2E;--tx2:#6B7280;--tx3:#9CA3AF;
+  --bd:#E5E7EB;--bg:#F8F7FF;--card:#fff;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+}
+html,body{height:100%;overflow:hidden;background:#6C47FF}
+body{font-family:'Nunito',sans-serif;display:flex;justify-content:center;align-items:center}
+#app{width:100%;max-width:430px;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.3)}
+.page{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .28s;z-index:1}
+.page.hidden{transform:translateX(100%);opacity:0;pointer-events:none;z-index:0}
+.page.back{transform:translateX(-30%);opacity:0;pointer-events:none;z-index:0}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(72px + var(--safe-bot))}
+.scroll::-webkit-scrollbar{display:none}
+
+/* NAV */
+.bnav{position:absolute;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-around;z-index:100;padding:8px 0 calc(8px + var(--safe-bot))}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 12px;border-radius:12px;transition:all .2s;min-width:52px;position:relative;user-select:none}
+.ni i{font-size:22px;color:var(--tx3);transition:color .2s}
+.ni span{font-size:10px;color:var(--tx3);font-weight:700;transition:color .2s}
+.ni.on i,.ni.on span{color:var(--p)}
+.ni.on{background:var(--pl)}
+.nbadge{position:absolute;top:4px;right:10px;width:8px;height:8px;background:var(--r);border-radius:50%;border:2px solid var(--card)}
+
+/* HEADER */
+.hdr{padding:calc(var(--safe-top) + 14px) 20px 14px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.hdr-row{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:18px;font-weight:900;color:var(--p)}
+.logo b{color:var(--tx)}
+.rbadge{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;display:inline-block;margin-top:3px}
+.rs{background:var(--pl);color:var(--p)}
+.re{background:var(--gl);color:#16A34A}
+.avbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;cursor:pointer;border:none;font-family:'Nunito',sans-serif}
+
+/* SEARCH BOX */
+.sbox{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:10px 14px;margin:10px 20px 0;cursor:pointer;user-select:none}
+.sbox i{font-size:18px;color:var(--tx3)}
+.sbox span{color:var(--tx3);font-size:14px;font-weight:600}
+
+/* CHIPS */
+.cat-row{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:11px 14px;background:var(--card);border-radius:16px;border:1.5px solid var(--bd);transition:all .18s;min-width:68px;user-select:none}
+.chip.on{border-color:var(--p);background:var(--pl)}
+.chip em{font-size:20px;font-style:normal}
+.chip span{font-size:10px;font-weight:700;color:var(--tx2);text-align:center}
+.chip.on span{color:var(--p)}
+.frow{display:flex;gap:8px;overflow-x:auto;padding:8px 20px 0;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.fchip{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--bd);background:var(--card);font-size:12px;font-weight:700;color:var(--tx2);cursor:pointer;transition:all .18s;user-select:none}
+.fchip.on{background:var(--p);border-color:var(--p);color:#fff}
+
+/* JOB CARD */
+.jcard{background:var(--card);border-radius:18px;padding:15px;border:1.5px solid var(--bd);margin-bottom:11px;cursor:pointer;transition:transform .12s;position:relative;user-select:none}
+.jcard:active{transform:scale(.97)}
+.jtop{display:flex;align-items:flex-start;gap:11px}
+.clogo{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.jtitle{font-size:14px;font-weight:800;color:var(--tx);line-height:1.3}
+.jcomp{font-size:12px;color:var(--tx2);margin-top:2px;font-weight:600}
+.jtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11px;padding:4px 10px;border-radius:8px;font-weight:700}
+.tp{background:var(--pl);color:var(--p)}.tg{background:var(--gl);color:#16A34A}
+.to{background:var(--ol);color:#C2410C}.tb{background:var(--bl);color:#1D4ED8}
+.ty{background:var(--yl);color:#92400E}
+.jfoot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding-top:11px;border-top:1px solid var(--bd)}
+.sal{font-size:13px;font-weight:800;color:var(--p)}
+.hbtn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--bd);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;transition:all .15s}
+.hbtn i{font-size:16px;color:var(--tx3)}
+.hbtn.sv{border-color:var(--rl);background:var(--rl)}
+.hbtn.sv i{color:var(--r)}
+
+/* STATS */
+.stat-row{display:flex;gap:10px}
+.scard{flex:1;background:var(--card);border-radius:16px;padding:13px;border:1.5px solid var(--bd);text-align:center}
+.snum{font-size:20px;font-weight:900;color:var(--p)}
+.slbl{font-size:10px;color:var(--tx2);font-weight:700;margin-top:2px}
+
+/* SPLASH */
+.splash{background:linear-gradient(160deg,#6C47FF,#a78bfa);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center}
+.splash-icon{font-size:72px;margin-bottom:20px}
+.splash h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:10px;line-height:1.3}
+.splash p{font-size:14px;color:rgba(255,255,255,.8);font-weight:600;line-height:1.65;margin-bottom:36px}
+.sbtn{width:100%;padding:15px;border-radius:16px;border:none;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;margin-bottom:10px;transition:opacity .18s}
+.sbtn:active{opacity:.82}
+.sbtn.pri{background:#fff;color:var(--p)}
+.sbtn.sec{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.3)}
+
+/* AUTH */
+.auth-hero{padding:calc(var(--safe-top) + 44px) 24px 28px;text-align:center;color:#fff}
+.auth-hero h2{font-size:22px;font-weight:900;margin-bottom:6px}
+.auth-hero p{font-size:13px;opacity:.82;font-weight:600}
+.auth-body{padding:24px 20px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:18px}
+.seg-btn{flex:1;padding:9px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:var(--tx2);font-family:'Nunito',sans-serif;transition:all .2s}
+.seg-btn.on{background:var(--card);color:var(--p);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.igrp{margin-bottom:15px}
+.ilbl{font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:6px;display:block}
+.inp{width:100%;padding:13px 14px;background:var(--bg);border:1.5px solid var(--bd);border-radius:13px;font-size:14px;font-weight:600;color:var(--tx);font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--p)}
+.irow{display:flex;gap:10px}
+.pbtn{width:100%;padding:14px;border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .18s;margin-top:4px}
+.pbtn:active{opacity:.83}
+.pbtn.violet{background:var(--p)}
+.pbtn.green{background:var(--g)}
+.divider{text-align:center;color:var(--tx3);font-size:12px;font-weight:600;margin:14px 0;position:relative}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:36%;height:1px;background:var(--bd)}
+.divider::before{left:0}.divider::after{right:0}
+.tg-btn{width:100%;padding:13px;background:#229ED9;border:none;border-radius:13px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.tg-btn:active{opacity:.83}
+.ltxt{text-align:center;font-size:13px;color:var(--tx2);font-weight:600;margin-top:14px;cursor:pointer}
+.ltxt span{color:var(--p);font-weight:700}
+.back-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;padding:0;font-family:'Nunito',sans-serif;margin-bottom:14px}
+
+/* ROLE */
+.rpage{background:var(--bg);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 24px;gap:14px}
+.rcard{width:100%;background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:22px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:15px;user-select:none}
+.rcard:active{transform:scale(.97)}
+.rcard.sk:active{border-color:var(--p);background:var(--pl)}
+.rcard.em:active{border-color:var(--g);background:var(--gl)}
+.rico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+
+/* DETAIL */
+.d-hero{padding:calc(var(--safe-top) + 14px) 20px 22px;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2))}
+.d-logo{width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:12px}
+.d-title{font-size:19px;font-weight:900;line-height:1.3;margin-bottom:5px}
+.d-comp{font-size:13px;font-weight:600;opacity:.85;margin-bottom:12px}
+.d-tags{display:flex;gap:7px;flex-wrap:wrap}
+.d-tag{font-size:11px;padding:5px 11px;border-radius:10px;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
+.d-sec{margin-bottom:18px}
+.d-sec h3{font-size:11px;font-weight:800;color:var(--tx3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px}
+.d-sec p{font-size:13px;color:var(--tx2);font-weight:600;line-height:1.75}
+.irow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.irow i{font-size:18px;color:var(--p);width:20px}
+.irow span{font-size:13px;font-weight:700;color:var(--tx)}
+.abar{padding:14px 20px calc(14px + var(--safe-bot));background:var(--card);border-top:1px solid var(--bd);display:flex;gap:10px;position:absolute;bottom:0;left:0;right:0}
+.abtn{flex:1;padding:14px;border:none;border-radius:13px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .18s}
+.abtn:active{opacity:.82}
+
+/* MY APPS */
+.myapp{background:var(--card);border-radius:17px;padding:15px;border:1.5px solid var(--bd);margin-bottom:11px}
+.status-pill{font-size:11px;padding:4px 10px;border-radius:8px;font-weight:700}
+.sp-new{background:var(--pl);color:var(--p)}.sp-view{background:var(--yl);color:#92400E}
+.sp-ok{background:var(--gl);color:#16A34A}.sp-no{background:var(--rl);color:var(--r)}
+.progress-bar{height:4px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;border-radius:4px;transition:width .5s ease}
+
+/* NOTIF */
+.notif{padding:13px 20px;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .12s}
+.notif:active{background:var(--bg)}
+.notif.unread{background:#fafafe}
+.nicon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ntxt{font-size:13px;font-weight:600;color:var(--tx);line-height:1.5}
+.ntxt b{font-weight:800}
+.ntime{font-size:11px;color:var(--tx3);font-weight:600;margin-top:3px}
+.ndot{width:8px;height:8px;background:var(--p);border-radius:50%;margin-top:5px;flex-shrink:0}
+
+/* EMPLOYER */
+.emp-hero{background:linear-gradient(135deg,var(--g),#16A34A);border-radius:20px;padding:20px;color:#fff;margin:16px 20px}
+.appcard{background:var(--card);border-radius:16px;padding:13px;border:1.5px solid var(--bd);margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .12s}
+.appcard:active{background:var(--bg)}
+.apav{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0}
+.apname{font-size:14px;font-weight:700;color:var(--tx)}
+.apuni{font-size:12px;color:var(--tx2);font-weight:600}
+.sdot{width:8px;height:8px;border-radius:50%;margin-left:auto;flex-shrink:0}
+.dn{background:var(--p)}.dok{background:var(--g)}.drej{background:var(--r)}
+
+/* FORM */
+.fgrp{margin-bottom:14px;padding:0 20px}
+.flbl{font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:6px;display:block}
+.finp{width:100%;padding:12px 14px;background:var(--bg);border:1.5px solid var(--bd);border-radius:12px;font-size:14px;font-weight:600;color:var(--tx);font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.finp:focus{border-color:var(--p)}
+select.finp{cursor:pointer}
+textarea.finp{resize:none;height:88px;line-height:1.6}
+.subbtn{margin:4px 20px 20px;padding:14px;border-radius:14px;border:none;color:#fff;font-size:15px;font-weight:800;cursor:pointer;width:calc(100% - 40px);font-family:'Nunito',sans-serif;transition:opacity .18s}
+.subbtn:active{opacity:.82}
+
+/* PROFILE */
+.p-hero{padding:calc(var(--safe-top) + 30px) 20px 28px;text-align:center;color:#fff}
+.p-av{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;margin:0 auto 12px;border:3px solid rgba(255,255,255,.5)}
+.mitem{display:flex;align-items:center;gap:13px;padding:15px 20px;cursor:pointer;border-bottom:1px solid var(--bd);background:var(--card);transition:background .12s}
+.mitem:active{background:var(--bg)}
+.mitem i{font-size:20px;width:24px}
+.mitem span{font-size:14px;font-weight:700;color:var(--tx);flex:1}
+.mitem .ch{font-size:16px;color:var(--tx3)}
+
+/* APPLICANT DETAIL */
+.apd-hero{padding:calc(var(--safe-top) + 14px) 20px 24px;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));text-align:center}
+.apd-av{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;margin:0 auto 12px;border:3px solid rgba(255,255,255,.5)}
+.skill-tag{display:inline-block;font-size:12px;padding:5px 12px;border-radius:10px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;margin:3px}
+.act-row{display:flex;gap:10px;padding:14px 20px calc(14px + var(--safe-bot));background:var(--card);border-top:1px solid var(--bd);position:absolute;bottom:0;left:0;right:0}
+.actbtn{flex:1;padding:13px;border:none;border-radius:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .18s}
+.actbtn:active{opacity:.8}
+.actbtn.acc{background:var(--g);color:#fff}
+.actbtn.rej{background:var(--rl);color:var(--r)}
+.actbtn.msg{background:var(--pl);color:var(--p)}
+
+/* MISC */
+.postbtn{padding:14px 20px;background:var(--p);border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;width:calc(100% - 40px);margin:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Nunito',sans-serif;transition:opacity .18s}
+.postbtn:active{opacity:.83}
+.empty{text-align:center;padding:50px 20px}
+.empty i{font-size:44px;color:var(--tx3);display:block;margin-bottom:12px}
+.empty p{font-size:14px;color:var(--tx2);font-weight:600;line-height:1.6}
+.sec{padding:16px 20px 0}
+.stitle{font-size:15px;font-weight:800;color:var(--tx);margin-bottom:12px}
+
+/* TOAST */
+.toast{position:fixed;top:calc(var(--safe-top) + 12px);left:50%;transform:translateX(-50%) translateY(-10px);background:rgba(26,26,46,.92);color:#fff;padding:11px 20px;border-radius:14px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:all .28s;white-space:nowrap;pointer-events:none;backdrop-filter:blur(10px);max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* INSTALL PROMPT */
+.install-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-top:1px solid var(--bd);padding:14px 20px calc(14px + var(--safe-bot));display:flex;align-items:center;gap:12px;z-index:200;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.install-bar.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div id="app">
+
+<!-- SPLASH -->
+<div class="page" id="pg-splash">
+  <div class="splash">
+    <div class="splash-icon">🎓</div>
+    <h1>TalabaWork ga xush kelibsiz!</h1>
+    <p>O'zbekistondagi 4 500+ vakansiya orasidan o'zingizga mos ishni toping yoki eng yaxshi talaba xodimlarni ishga oling</p>
+    <button class="sbtn pri" onclick="nav('login')">Kirish</button>
+    <button class="sbtn sec" onclick="nav('register')">Ro'yxatdan o'tish</button>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);font-weight:600;margin-top:6px">© 2026 TalabaWork</div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="page hidden" id="pg-login">
+  <div style="overflow-y:auto;height:100%;-webkit-overflow-scrolling:touch">
+    <div class="auth-hero" style="background:linear-gradient(135deg,var(--p),var(--p2))">
+      <button class="back-btn" style="color:rgba(255,255,255,.85)" onclick="nav('splash')"><i class="ti ti-arrow-left" style="font-size:20px"></i> Orqaga</button>
+      <h2>Kirish</h2>
+      <p>Akkauntingizga kiring</p>
+    </div>
+    <div class="auth-body">
+      <div class="seg" id="l-seg">
+        <button class="seg-btn on" onclick="lRole(this,'seeker')">🎓 Talaba</button>
+        <button class="seg-btn" onclick="lRole(this,'employer')">🏢 Ish beruvchi</button>
+      </div>
+      <div class="igrp"><label class="ilbl">Telefon raqam</label><input class="inp" type="tel" placeholder="+998 99 123 45 67" id="l-ph"></div>
+      <div class="igrp"><label class="ilbl">Parol</label><input class="inp" type="password" placeholder="Parolni kiriting" id="l-pw"></div>
+      <div style="text-align:right;margin-bottom:18px"><span style="font-size:13px;color:var(--p);font-weight:700;cursor:pointer">Parolni unutdingizmi?</span></div>
+      <button class="pbtn violet" onclick="doLogin()">Kirish</button>
+      <div class="divider">yoki</div>
+      <button class="tg-btn" onclick="tgLogin()"><i class="ti ti-brand-telegram" style="font-size:20px"></i> Telegram orqali kirish</button>
+      <div class="ltxt" onclick="nav('register')">Akkaunt yo'qmi? <span>Ro'yxatdan o'ting</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="page hidden" id="pg-register">
+  <div style="overflow-y:auto;height:100%;-webkit-overflow-scrolling:touch">
+    <div class="auth-hero" style="background:linear-gradient(135deg,var(--g),#16A34A)">
+      <button class="back-btn" style="color:rgba(255,255,255,.85)" onclick="nav('splash')"><i class="ti ti-arrow-left" style="font-size:20px"></i> Orqaga</button>
+      <h2>Ro'yxatdan o'tish</h2>
+      <p>Yangi akkant yarating</p>
+    </div>
+    <div class="auth-body">
+      <div class="seg" id="r-seg">
+        <button class="seg-btn on" onclick="rRole(this,'seeker')">🎓 Talaba</button>
+        <button class="seg-btn" onclick="rRole(this,'employer')">🏢 Ish beruvchi</button>
+      </div>
+      <div class="irow" style="margin-bottom:14px">
+        <div style="flex:1"><label class="ilbl">Ism</label><input class="inp" placeholder="Aziz" id="r-nm"></div>
+        <div style="flex:1"><label class="ilbl">Familiya</label><input class="inp" placeholder="Karimov" id="r-sn"></div>
+      </div>
+      <div class="igrp"><label class="ilbl">Telefon</label><input class="inp" type="tel" placeholder="+998 99 123 45 67" id="r-ph"></div>
+      <div class="igrp" id="r-uni-g"><label class="ilbl">Universitetingiz</label>
+        <select class="inp" id="r-uni"><option>TATU</option><option>NUUz</option><option>TDTU</option><option>SamDU</option><option>TDIU</option><option>Boshqa</option></select>
+      </div>
+      <div class="igrp" id="r-comp-g" style="display:none"><label class="ilbl">Kompaniya nomi</label><input class="inp" placeholder="Kompaniya nomi" id="r-co"></div>
+      <div class="igrp"><label class="ilbl">Parol</label><input class="inp" type="password" placeholder="Kamida 8 belgi" id="r-pw"></div>
+      <button class="pbtn green" onclick="doRegister()">Ro'yxatdan o'tish</button>
+      <div class="ltxt" onclick="nav('login')">Allaqachon akkauntingiz bormi? <span>Kiring</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE SELECT -->
+<div class="page hidden" id="pg-role">
+  <div class="rpage">
+    <div style="text-align:center;margin-bottom:4px">
+      <div class="logo" style="font-size:24px;margin-bottom:8px">Talaba<b>Work</b></div>
+      <div style="font-size:14px;color:var(--tx2);font-weight:600">Qanday foydalanasiz?</div>
+    </div>
+    <div class="rcard sk" onclick="enterAs('seeker')">
+      <div class="rico" style="background:var(--pl)">🎓</div>
+      <div style="flex:1"><div style="font-size:15px;font-weight:800;color:var(--tx)">Ish qidiruvchi</div><div style="font-size:12px;color:var(--tx2);font-weight:600;margin-top:3px">4 500+ vakansiya ichidan mos ishni toping</div></div>
+      <i class="ti ti-chevron-right" style="color:var(--tx3);font-size:20px"></i>
+    </div>
+    <div class="rcard em" onclick="enterAs('employer')">
+      <div class="rico" style="background:var(--gl)">🏢</div>
+      <div style="flex:1"><div style="font-size:15px;font-weight:800;color:var(--tx)">Ish beruvchi</div><div style="font-size:12px;color:var(--tx2);font-weight:600;margin-top:3px">10 000+ talabaga vakansiya joylashtiring</div></div>
+      <i class="ti ti-chevron-right" style="color:var(--tx3);font-size:20px"></i>
+    </div>
+    <div style="font-size:12px;color:var(--tx3);font-weight:600;text-align:center;margin-top:4px">Xohlagan payt rolni o'zgartirishingiz mumkin</div>
+  </div>
+</div>
+
+<!-- ===== SEEKER ===== -->
+<!-- HOME -->
+<div class="page hidden" id="pg-home">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><div class="logo">Talaba<b>Work</b></div><div class="rbadge rs">Ish qidiruvchi</div></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="position:relative;cursor:pointer" onclick="push('notif','home')"><i class="ti ti-bell" style="font-size:24px;color:var(--tx2)"></i><div class="nbadge"></div></div>
+        <button class="avbtn" style="background:var(--p)" onclick="sNav('profile-s')" id="s-avbtn">A</button>
+      </div>
+    </div>
+    <div class="sbox" onclick="push('search','home')"><i class="ti ti-search"></i><span>Ish qidirish...</span></div>
+  </div>
+  <div class="scroll">
+    <div class="sec">
+      <div class="stat-row"><div class="scard"><div class="snum">4.5K</div><div class="slbl">Aktiv ish</div></div><div class="scard"><div class="snum">13</div><div class="slbl">Viloyat</div></div><div class="scard"><div class="snum">16</div><div class="slbl">Kategoriya</div></div></div>
+    </div>
+    <div style="margin-top:18px">
+      <div style="padding:0 20px;display:flex;align-items:center;justify-content:space-between"><div class="stitle" style="margin:0">Kategoriyalar</div><span style="font-size:12px;font-weight:700;color:var(--p);cursor:pointer">Hammasi</span></div>
+      <div class="cat-row" style="margin-top:10px;padding-bottom:2px">
+        <div class="chip on" onclick="catF(this,'')"><em>🔥</em><span>Barchasi</span></div>
+        <div class="chip" onclick="catF(this,'call')"><em>📞</em><span>Call-markaz</span></div>
+        <div class="chip" onclick="catF(this,'IT')"><em>💻</em><span>IT</span></div>
+        <div class="chip" onclick="catF(this,'food')"><em>🍽️</em><span>Restoran</span></div>
+        <div class="chip" onclick="catF(this,'kuryer')"><em>🛵</em><span>Kuryer</span></div>
+        <div class="chip" onclick="catF(this,'Dizayn')"><em>🎨</em><span>Dizayn</span></div>
+        <div class="chip" onclick="catF(this,&quot;Ta\'lim&quot;)"><em>📚</em><span>Ta'lim</span></div>
+      </div>
+    </div>
+    <div class="sec" style="margin-top:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="stitle" style="margin:0">Yangi vakansiyalar</div><span style="font-size:12px;font-weight:700;color:var(--p);cursor:pointer" onclick="sNav('jobs')">Barchasi →</span></div>
+      <div id="home-jobs"></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni on" onclick="sNav('home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="sNav('jobs')"><i class="ti ti-briefcase"></i><span>Ishlar</span></div>
+    <div class="ni" onclick="sNav('my-apps')"><i class="ti ti-file-text"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="sNav('saved')"><i class="ti ti-heart"></i><span>Saqlangan</span></div>
+    <div class="ni" onclick="sNav('profile-s')"><i class="ti ti-user"></i><span>Profil</span></div>
+  </div>
+</div>
+
+<!-- JOBS -->
+<div class="page hidden" id="pg-jobs">
+  <div class="hdr">
+    <div class="hdr-row"><div class="logo" style="font-size:15px">Barcha vakansiyalar</div><button class="avbtn" style="background:var(--p)" id="j-avbtn" onclick="sNav('profile-s')">A</button></div>
+    <div class="sbox" onclick="push('search','jobs')"><i class="ti ti-search"></i><span>Qidirish...</span></div>
+    <div class="frow">
+      <div class="fchip on" onclick="regF(this,'')">Barchasi</div>
+      <div class="fchip" onclick="regF(this,'Toshkent')">Toshkent</div>
+      <div class="fchip" onclick="regF(this,'Samarqand')">Samarqand</div>
+      <div class="fchip" onclick="regF(this,'Andijon')">Andijon</div>
+      <div class="fchip" onclick="regF(this,'Online')">Online</div>
+      <div class="fchip" onclick="regF(this,&quot;Farg\'ona&quot;)">Farg'ona</div>
+    </div>
+  </div>
+  <div class="scroll" style="padding-top:12px"><div style="padding:0 20px" id="jobs-list"></div></div>
+  <div class="bnav">
+    <div class="ni" onclick="sNav('home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni on" onclick="sNav('jobs')"><i class="ti ti-briefcase"></i><span>Ishlar</span></div>
+    <div class="ni" onclick="sNav('my-apps')"><i class="ti ti-file-text"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="sNav('saved')"><i class="ti ti-heart"></i><span>Saqlangan</span></div>
+    <div class="ni" onclick="sNav('profile-s')"><i class="ti ti-user"></i><span>Profil</span></div>
+  </div>
+</div>
+
+<!-- MY APPLICATIONS -->
+<div class="page hidden" id="pg-my-apps">
+  <div class="hdr">
+    <div class="hdr-row"><div class="logo" style="font-size:15px">Mening arizalarim</div></div>
+    <div class="frow">
+      <div class="fchip on" onclick="maF(this,'all')">Barchasi</div>
+      <div class="fchip" onclick="maF(this,'Yuborildi')">Yuborildi</div>
+      <div class="fchip" onclick="maF(this,&quot;Ko\'rildi&quot;)">Ko'rildi</div>
+      <div class="fchip" onclick="maF(this,'Qabul qilindi')">Qabul</div>
+      <div class="fchip" onclick="maF(this,'Rad etildi')">Rad</div>
+    </div>
+  </div>
+  <div class="scroll" style="padding-top:12px"><div style="padding:0 20px" id="ma-list"></div></div>
+  <div class="bnav">
+    <div class="ni" onclick="sNav('home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="sNav('jobs')"><i class="ti ti-briefcase"></i><span>Ishlar</span></div>
+    <div class="ni on" onclick="sNav('my-apps')"><i class="ti ti-file-text"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="sNav('saved')"><i class="ti ti-heart"></i><span>Saqlangan</span></div>
+    <div class="ni" onclick="sNav('profile-s')"><i class="ti ti-user"></i><span>Profil</span></div>
+  </div>
+</div>
+
+<!-- SAVED -->
+<div class="page hidden" id="pg-saved">
+  <div class="hdr"><div class="hdr-row"><div class="logo" style="font-size:15px">Saqlangan</div></div></div>
+  <div class="scroll" style="padding-top:12px">
+    <div style="padding:0 20px" id="saved-list"></div>
+    <div class="empty hidden" id="saved-empty"><i class="ti ti-heart"></i><p>Hozircha saqlangan ish yo'q.<br>Yoqtirgan ishingizni saqlang!</p></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="sNav('home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="sNav('jobs')"><i class="ti ti-briefcase"></i><span>Ishlar</span></div>
+    <div class="ni" onclick="sNav('my-apps')"><i class="ti ti-file-text"></i><span>Arizalar</span></div>
+    <div class="ni on" onclick="sNav('saved')"><i class="ti ti-heart"></i><span>Saqlangan</span></div>
+    <div class="ni" onclick="sNav('profile-s')"><i class="ti ti-user"></i><span>Profil</span></div>
+  </div>
+</div>
+
+<!-- NOTIF SEEKER -->
+<div class="page hidden" id="pg-notif">
+  <div class="hdr"><div class="hdr-row"><button class="back-btn" style="color:var(--p);margin-bottom:0" onclick="goBack()"><i class="ti ti-arrow-left" style="font-size:20px"></i></button><div class="logo" style="font-size:15px">Bildirishnomalar</div><span style="font-size:12px;font-weight:700;color:var(--p);cursor:pointer">O'qildi</span></div></div>
+  <div class="scroll" id="notif-list"></div>
+</div>
+
+<!-- JOB DETAIL -->
+<div class="page hidden" id="pg-detail">
+  <div style="overflow-y:auto;height:100%;-webkit-overflow-scrolling:touch;padding-bottom:calc(72px + var(--safe-bot))">
+    <div class="d-hero">
+      <button class="back-btn" style="color:rgba(255,255,255,.85)" onclick="goBack()"><i class="ti ti-arrow-left" style="font-size:20px"></i> Orqaga</button>
+      <div class="d-logo" id="d-logo">🏢</div>
+      <div class="d-title" id="d-title"></div>
+      <div class="d-comp" id="d-comp"></div>
+      <div class="d-tags" id="d-tags"></div>
+    </div>
+    <div style="padding:18px 20px">
+      <div class="d-sec">
+        <div class="irow"><i class="ti ti-map-pin"></i><span id="d-loc"></span></div>
+        <div class="irow"><i class="ti ti-coin"></i><span id="d-sal"></span></div>
+        <div class="irow"><i class="ti ti-clock"></i><span id="d-sch"></span></div>
+        <div class="irow"><i class="ti ti-building"></i><span id="d-comp2"></span></div>
+      </div>
+      <div class="d-sec"><h3>Talablar</h3><p id="d-req"></p></div>
+      <div class="d-sec"><h3>Shart-sharoitlar</h3><p id="d-cond"></p></div>
+    </div>
+  </div>
+  <div class="abar">
+    <button class="abtn" id="apply-btn" style="background:var(--p)" onclick="applyJob()">Ariza yuborish</button>
+    <button class="hbtn" id="d-save-btn" onclick="toggleSaveD()"><i class="ti ti-heart"></i></button>
+  </div>
+</div>
+
+<!-- SEEKER PROFILE -->
+<div class="page hidden" id="pg-profile-s">
+  <div class="scroll" style="padding-bottom:calc(72px + var(--safe-bot))">
+    <div class="p-hero" style="background:linear-gradient(135deg,var(--p),var(--p2))">
+      <div class="p-av" id="s-pav">A</div>
+      <div style="font-size:18px;font-weight:900" id="s-pname">Aziz Karimov</div>
+      <div style="font-size:13px;opacity:.8;margin-top:4px;font-weight:600">TATU, 3-kurs • Toshkent</div>
+      <div class="rbadge rs" style="margin-top:10px">Ish qidiruvchi</div>
+    </div>
+    <div style="height:8px;background:var(--bg)"></div>
+    <div class="mitem"><i class="ti ti-user-edit" style="color:var(--p)"></i><span>Profilni tahrirlash</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem"><i class="ti ti-file-cv" style="color:var(--p)"></i><span>Rezyume yuklash</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="sNav('my-apps')"><i class="ti ti-send" style="color:var(--p)"></i><span>Mening arizalarim</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="push('notif','profile-s')"><i class="ti ti-bell" style="color:var(--p)"></i><span>Bildirishnomalar</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="toast('Telegram bot ulandi! ✅')"><i class="ti ti-brand-telegram" style="color:#229ED9"></i><span>Telegram botga ulash</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="push('role','profile-s')"><i class="ti ti-switch-horizontal" style="color:var(--o)"></i><span>Rolni o'zgartirish</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="toast('Chiqildi');setTimeout(()=>nav('splash'),700)"><i class="ti ti-logout" style="color:var(--r)"></i><span style="color:var(--r)">Chiqish</span><i class="ti ti-chevron-right ch"></i></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="sNav('home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="sNav('jobs')"><i class="ti ti-briefcase"></i><span>Ishlar</span></div>
+    <div class="ni" onclick="sNav('my-apps')"><i class="ti ti-file-text"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="sNav('saved')"><i class="ti ti-heart"></i><span>Saqlangan</span></div>
+    <div class="ni on" onclick="sNav('profile-s')"><i class="ti ti-user"></i><span>Profil</span></div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="page hidden" id="pg-search">
+  <div class="hdr">
+    <div class="hdr-row" style="gap:10px">
+      <button class="back-btn" style="color:var(--p);margin-bottom:0;font-size:20px" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+      <input class="inp" style="flex:1;margin:0;padding:9px 14px;font-size:14px" placeholder="Ish yoki kompaniya..." id="s-inp" oninput="doSearch(this.value)">
+    </div>
+  </div>
+  <div class="scroll" style="padding-top:12px">
+    <div style="padding:0 20px" id="s-res"></div>
+    <div class="empty" id="s-empty"><i class="ti ti-search"></i><p>Qidirish uchun yozing...</p></div>
+  </div>
+</div>
+
+<!-- ===== EMPLOYER ===== -->
+<!-- EMP HOME -->
+<div class="page hidden" id="pg-emp-home">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><div class="logo">Talaba<b>Work</b></div><div class="rbadge re">Ish beruvchi</div></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="position:relative;cursor:pointer" onclick="push('emp-notif','emp-home')"><i class="ti ti-bell" style="font-size:24px;color:var(--tx2)"></i><div class="nbadge"></div></div>
+        <button class="avbtn" style="background:var(--g)" onclick="eNav('emp-profile')">U</button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="emp-hero"><div style="font-size:12px;font-weight:700;opacity:.8;margin-bottom:4px">Jami ko'rishlar</div><div style="font-size:30px;font-weight:900">2 847</div><div style="font-size:12px;opacity:.7;margin-top:3px">+124 bugun · 3 aktiv vakansiya</div></div>
+    <div class="stat-row" style="padding:0 20px"><div class="scard"><div class="snum" style="color:var(--g)">3</div><div class="slbl">Vakansiya</div></div><div class="scard"><div class="snum" style="color:var(--o)">47</div><div class="slbl">Jami ariza</div></div><div class="scard"><div class="snum" style="color:var(--p)">12</div><div class="slbl">Yangi</div></div></div>
+    <div class="sec" style="margin-top:16px"><button class="postbtn" onclick="push('post-job','emp-home')"><i class="ti ti-plus" style="font-size:20px"></i> Yangi vakansiya joylash</button></div>
+    <div class="sec"><div class="stitle">Mening vakansiyalarim</div><div id="e-jobs-prev"></div></div>
+    <div class="sec">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="stitle" style="margin:0">So'nggi arizalar</div><span style="font-size:12px;font-weight:700;color:var(--p);cursor:pointer" onclick="eNav('emp-applicants')">Barchasi →</span></div>
+      <div id="e-apps-prev"></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni on" onclick="eNav('emp-home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="eNav('emp-vacancies')"><i class="ti ti-briefcase"></i><span>Vakansiyalar</span></div>
+    <div class="ni" onclick="eNav('emp-applicants')"><i class="ti ti-users"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="eNav('emp-profile')"><i class="ti ti-building"></i><span>Kompaniya</span></div>
+  </div>
+</div>
+
+<!-- POST JOB -->
+<div class="page hidden" id="pg-post-job">
+  <div class="hdr"><div class="hdr-row"><button class="back-btn" style="color:var(--p);margin-bottom:0" onclick="goBack()"><i class="ti ti-arrow-left" style="font-size:20px"></i></button><span style="font-size:15px;font-weight:800;color:var(--tx)">Vakansiya joylash</span><div style="width:44px"></div></div></div>
+  <div class="scroll" style="padding-top:16px">
+    <div class="fgrp"><label class="flbl">Ish nomi *</label><input class="finp" placeholder="Masalan: Call-markaz operatori" id="f-title"></div>
+    <div class="fgrp"><label class="flbl">Kategoriya *</label><select class="finp" id="f-cat"><option>📞 Call-markaz, Savdo</option><option>💻 IT, Dasturlash</option><option>🍽️ Restoran, Kafe</option><option>🛵 Kuryer</option><option>🎨 Dizayn, SMM</option><option>📚 Ta'lim, Repetitor</option><option>🌐 Online</option></select></div>
+    <div class="fgrp"><label class="flbl">Shahar / Viloyat *</label><select class="finp" id="f-loc"><option>Toshkent</option><option>Samarqand</option><option>Andijon</option><option>Farg'ona</option><option>Online</option></select></div>
+    <div class="fgrp"><label class="flbl">Maosh (so'm) *</label><input class="finp" placeholder="3 000 000 – 5 000 000" id="f-sal"></div>
+    <div class="fgrp"><label class="flbl">Ish grafigi *</label><select class="finp" id="f-sch"><option>Yarim stavka</option><option>Smenali</option><option>Erkin grafik</option><option>Dam olish kunlari</option><option>To'liq kunlik</option></select></div>
+    <div class="fgrp"><label class="flbl">Talablar</label><textarea class="finp" placeholder="Talablarni yozing..." id="f-req"></textarea></div>
+    <div class="fgrp"><label class="flbl">Shart-sharoitlar va bonuslar</label><textarea class="finp" placeholder="Ish sharoitlari, bonuslar..." id="f-ex"></textarea></div>
+    <button class="subbtn" style="background:var(--p)" onclick="postJob()">✅ Vakansiyani joylash</button>
+  </div>
+</div>
+
+<!-- EMP VACANCIES -->
+<div class="page hidden" id="pg-emp-vacancies">
+  <div class="hdr"><div class="hdr-row"><div class="logo" style="font-size:15px">Vakansiyalarim</div><button class="postbtn" style="width:auto;margin:0;padding:8px 14px;font-size:12px;border-radius:10px" onclick="push('post-job','emp-vacancies')"><i class="ti ti-plus" style="font-size:14px"></i> Yangi</button></div></div>
+  <div class="scroll" style="padding:12px 20px"><div id="e-vac-full"></div></div>
+  <div class="bnav">
+    <div class="ni" onclick="eNav('emp-home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni on" onclick="eNav('emp-vacancies')"><i class="ti ti-briefcase"></i><span>Vakansiyalar</span></div>
+    <div class="ni" onclick="eNav('emp-applicants')"><i class="ti ti-users"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="eNav('emp-profile')"><i class="ti ti-building"></i><span>Kompaniya</span></div>
+  </div>
+</div>
+
+<!-- EMP APPLICANTS -->
+<div class="page hidden" id="pg-emp-applicants">
+  <div class="hdr">
+    <div class="hdr-row"><div class="logo" style="font-size:15px">Barcha arizalar</div><div style="background:var(--rl);color:var(--r);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px">12 yangi</div></div>
+    <div class="frow">
+      <div class="fchip on" onclick="asF(this,'all')">Barchasi</div>
+      <div class="fchip" onclick="asF(this,'new')">Yangi</div>
+      <div class="fchip" onclick="asF(this,'ok')">Qabul</div>
+      <div class="fchip" onclick="asF(this,'rej')">Rad</div>
+    </div>
+  </div>
+  <div class="scroll" style="padding:12px 20px"><div id="e-apps-full"></div></div>
+  <div class="bnav">
+    <div class="ni" onclick="eNav('emp-home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="eNav('emp-vacancies')"><i class="ti ti-briefcase"></i><span>Vakansiyalar</span></div>
+    <div class="ni on" onclick="eNav('emp-applicants')"><i class="ti ti-users"></i><span>Arizalar</span></div>
+    <div class="ni" onclick="eNav('emp-profile')"><i class="ti ti-building"></i><span>Kompaniya</span></div>
+  </div>
+</div>
+
+<!-- APPLICANT DETAIL -->
+<div class="page hidden" id="pg-app-detail">
+  <div style="overflow-y:auto;height:100%;-webkit-overflow-scrolling:touch;padding-bottom:calc(72px + var(--safe-bot))">
+    <div class="apd-hero">
+      <button class="back-btn" style="color:rgba(255,255,255,.85)" onclick="goBack()"><i class="ti ti-arrow-left" style="font-size:20px"></i> Orqaga</button>
+      <div class="apd-av" id="apd-av">J</div>
+      <div style="font-size:18px;font-weight:900" id="apd-name"></div>
+      <div style="font-size:13px;opacity:.8;margin-top:4px;font-weight:600" id="apd-uni"></div>
+      <div style="margin-top:12px" id="apd-skills"></div>
+    </div>
+    <div style="padding:18px 20px">
+      <div style="background:var(--bg);border-radius:16px;padding:16px;margin-bottom:14px">
+        <div class="irow"><i class="ti ti-briefcase"></i><span id="apd-job"></span></div>
+        <div class="irow"><i class="ti ti-phone"></i><span id="apd-ph"></span></div>
+        <div class="irow"><i class="ti ti-school"></i><span id="apd-uni2"></span></div>
+        <div class="irow"><i class="ti ti-calendar"></i><span id="apd-date"></span></div>
+      </div>
+      <div style="background:var(--bg);border-radius:16px;padding:16px">
+        <div style="font-size:13px;font-weight:800;color:var(--tx);margin-bottom:8px">Qo'shimcha ma'lumot</div>
+        <p id="apd-about" style="font-size:13px;color:var(--tx2);font-weight:600;line-height:1.7"></p>
+      </div>
+    </div>
+  </div>
+  <div class="act-row">
+    <button class="actbtn acc" id="acc-btn" onclick="acceptApp()">✓ Qabul</button>
+    <button class="actbtn msg" onclick="toast('Telegram orqali xabar yuborildi! 💬')">💬 Xabar</button>
+    <button class="actbtn rej" id="rej-btn" onclick="rejectApp()">✗ Rad</button>
+  </div>
+</div>
+
+<!-- EMP PROFILE -->
+<div class="page hidden" id="pg-emp-profile">
+  <div class="scroll" style="padding-bottom:calc(72px + var(--safe-bot))">
+    <div class="p-hero" style="background:linear-gradient(135deg,var(--g),#16A34A)">
+      <div class="p-av" style="font-size:24px">🏢</div>
+      <div style="font-size:18px;font-weight:900" id="e-pname">Uzum Market</div>
+      <div style="font-size:13px;opacity:.8;margin-top:4px;font-weight:600">E-commerce • Toshkent</div>
+      <div class="rbadge re" style="margin-top:10px">Ish beruvchi</div>
+    </div>
+    <div style="height:8px;background:var(--bg)"></div>
+    <div class="mitem"><i class="ti ti-building-community" style="color:var(--g)"></i><span>Kompaniya ma'lumotlari</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem"><i class="ti ti-chart-bar" style="color:var(--g)"></i><span>Statistika va hisobotlar</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem"><i class="ti ti-currency-som" style="color:var(--g)"></i><span>Tariflar va to'lovlar</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="toast('Telegram kanal ochildi!')"><i class="ti ti-brand-telegram" style="color:#229ED9"></i><span>Telegram kanal</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="push('emp-notif','emp-profile')"><i class="ti ti-bell" style="color:var(--g)"></i><span>Bildirishnomalar</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="push('role','emp-profile')"><i class="ti ti-switch-horizontal" style="color:var(--o)"></i><span>Rolni o'zgartirish</span><i class="ti ti-chevron-right ch"></i></div>
+    <div class="mitem" onclick="toast('Chiqildi');setTimeout(()=>nav('splash'),700)"><i class="ti ti-logout" style="color:var(--r)"></i><span style="color:var(--r)">Chiqish</span><i class="ti ti-chevron-right ch"></i></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="eNav('emp-home')"><i class="ti ti-home"></i><span>Bosh</span></div>
+    <div class="ni" onclick="eNav('emp-vacancies')"><i class="ti ti-briefcase"></i><span>Vakansiyalar</span></div>
+    <div class="ni" onclick="eNav('emp-applicants')"><i class="ti ti-users"></i><span>Arizalar</span></div>
+    <div class="ni on" onclick="eNav('emp-profile')"><i class="ti ti-building"></i><span>Kompaniya</span></div>
+  </div>
+</div>
+
+<!-- EMP NOTIF -->
+<div class="page hidden" id="pg-emp-notif">
+  <div class="hdr"><div class="hdr-row"><button class="back-btn" style="color:var(--p);margin-bottom:0" onclick="goBack()"><i class="ti ti-arrow-left" style="font-size:20px"></i></button><div class="logo" style="font-size:15px">Bildirishnomalar</div><span style="font-size:12px;font-weight:700;color:var(--g);cursor:pointer">O'qildi</span></div></div>
+  <div class="scroll" id="e-notif-list"></div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+const JOBS=[
+  {id:1,title:'Call-markaz operatori',company:'Uzum Market',logo:'🛒',bg:'#FEF3E2',loc:'Toshkent',sal:'3 000 000 – 5 000 000',sch:'Yarim stavka • Smenali',tags:['Yarim stavka','Smenali'],time:'Bugun',req:"Muloqotga qobiliyat. O'zbek va rus tillarini bilish. Kompyuter savodxonligi. Stressga chidamlilik.",cond:"Ish haqi oyiga 3–5 mln so'm. Smenali grafik. Karyera o'sishi. Bepul trening.",region:'Toshkent',cat:'call'},
+  {id:2,title:'Barista — kechki smena',company:'Bon! Coffee',logo:'☕',bg:'#EEE9FF',loc:'Toshkent',sal:'150 000 / kun',sch:'Smenali • 16:00–22:00',tags:['Smenali','Yarim stavka'],time:'Bugun',req:"Barista tajribasi foydali, lekin zarur emas. O'qitamiz. 18 yoshdan.",cond:"Kuniga 150 000 so'm. Bepul ovqat. Issiq muhit.",region:'Toshkent',cat:'food'},
+  {id:3,title:'Yetkazib beruvchi',company:'Yandex Eda',logo:'🛵',bg:'#DCFCE7',loc:'Toshkent',sal:'4 500 000 – 8 000 000',sch:'Erkin grafik',tags:['Erkin grafik','Bonus'],time:'Kecha',req:"Velosiped yoki skuter. 18 yoshdan. Toshkent yo'llarini bilish.",cond:"Erkin grafik. Haftalik to'lov. Bonus tizimi.",region:'Toshkent',cat:'kuryer'},
+  {id:4,title:'SMM-mutaxassis (junior)',company:'Brand Studio',logo:'🎨',bg:'#EEE9FF',loc:'Toshkent',sal:"3 500 000 so'mdan",sch:'Yarim stavka • Remote',tags:['Yarim stavka','Dizayn','Remote'],time:'2 kun oldin',req:"SMM asoslarini bilish. Canva, Figma. Ijodiy yondashuv.",cond:"Remote imkoniyati. Portfolio yaratish. Ustoz bilan ishlash.",region:'Toshkent',cat:'Dizayn'},
+  {id:5,title:'Frontend dasturchi (intern)',company:'IT Park',logo:'💻',bg:'#EFF6FF',loc:'Toshkent',sal:'2 500 000 – 6 000 000',sch:'Yarim stavka • Remote',tags:['IT','Remote'],time:'Bugun',req:"HTML, CSS, JavaScript asoslari. React bilish foydali.",cond:"Remote ishlash. Mentor bilan. Sertifikat. Loyiha tajribasi.",region:'Toshkent',cat:'IT'},
+  {id:6,title:"Ingliz tili repetitori",company:'Smart English',logo:'📚',bg:'#DCFCE7',loc:'Online',sal:'60 000 / dars',sch:"Erkin grafik • Online",tags:["Online","Ta'lim"],time:'Kecha',req:"Ingliz tili B2+. O'qitish tajribasi foydali.",cond:"Online. O'z jadvalingizni tuzasiz. To'lov darsdan keyin.",region:'Online',cat:"Ta'lim"},
+  {id:7,title:'Promouter',company:'Promo Agency',logo:'📣',bg:'#FEF3E2',loc:'Samarqand',sal:'100 000 / kun',sch:"Dam olish kunlari",tags:["Dam olish kunlari"],time:'Bugun',req:"Ochiq muloqot. Samarqandda yashash.",cond:"Dam olish kunlari. Kunlik to'lov.",region:'Samarqand',cat:'call'},
+  {id:8,title:'Sotuvchi-konsultant',company:'Korzinka',logo:'🛍️',bg:'#EEE9FF',loc:'Toshkent',sal:'3 800 000',sch:'Smenali',tags:['Smenali'],time:'3 kun',req:"Savdo tajribasi. Muloqot ko'nikmalari.",cond:"Smenali grafik. Chegirmalar. Karyera.",region:'Toshkent',cat:'call'},
+];
+const EJ=[{id:1,title:"Call-markaz operatori",apps:23,views:412,active:true,logo:'🛒'},{id:2,title:"Yuk ko'taruvchi",apps:8,views:187,active:true,logo:'📦'},{id:3,title:"SMM assistant",apps:16,views:289,active:false,logo:'🎨'}];
+const APPS=[
+  {id:1,init:'JT',name:'Jasur Toshmatov',uni:'TATU, 2-kurs',job:'Call-markaz operatori',ph:'+998 90 111 22 33',date:'27 May 2026',status:'new',skills:['Muloqot','Savdo'],about:"Men 2-kurs talabasi bo'lib, call-markaz sohasida ishlashga tayyorman. Rus va o'zbek tillarini bilaman."},
+  {id:2,init:'MY',name:'Malika Yusupova',uni:'NUUz, 3-kurs',job:'Call-markaz operatori',ph:'+998 91 222 33 44',date:'26 May 2026',status:'ok',skills:['Ingliz tili','CRM'],about:"3-kurs studenti, 1 yillik call-markaz tajribasi bor. Ingliz tilini B1 darajada bilaman."},
+  {id:3,init:'BN',name:'Bobur Nazarov',uni:'TDTU, 1-kurs',job:"Yuk ko'taruvchi",ph:'+998 93 333 44 55',date:'25 May 2026',status:'new',skills:["Jismoniy baquvvat","Mas'uliyatli"],about:"Jismoniy ishga tayyor, mas'uliyatli va vaqtida keldim. Toshkentda yashayman."},
+  {id:4,init:'SR',name:'Shahnoza Rahimova',uni:'SamDU, 4-kurs',job:'SMM assistant',ph:'+998 94 444 55 66',date:'24 May 2026',status:'new',skills:['Canva','Instagram','Copywriting'],about:"4-kurs SMM ixtisoslik talabasi. Canva, Figma, Caption yozish bo'yicha tajribam bor."},
+  {id:5,init:'UM',name:'Ulugbek Mirzaev',uni:'TDIU, 2-kurs',job:'Call-markaz operatori',ph:'+998 95 555 66 77',date:'23 May 2026',status:'rej',skills:["Stressga chidamli","Tez o'rganuvchi"],about:"Iqtisod yo'nalishida o'qiyman. Mijozlar bilan ishlash ko'nikmalarim bor."},
+];
+const MY_APPS=[{jobId:1,status:"Ko'rildi",date:'27 May',p:50},{jobId:5,status:'Yuborildi',date:'26 May',p:25},{jobId:6,status:'Qabul qilindi',date:'24 May',p:100},{jobId:3,status:'Rad etildi',date:'22 May',p:0}];
+const NOTIFS=[{ic:'🎉',bg:'#DCFCE7',t:'<b>Uzum Market</b> arizangizni ko\'rildi',tm:'10 daqiqa oldin',u:true},{ic:'💼',bg:'#EEE9FF',t:'<b>IT Park</b> — yangi Frontend intern vakansiyasi',tm:'2 soat oldin',u:true},{ic:'✅',bg:'#DCFCE7',t:'<b>Smart English</b> arizangizni qabul qildi!',tm:'Kecha',u:false},{ic:'🔔',bg:'#FEF3E2',t:"Toshkentda <b>23 ta yangi</b> ish joyi qo'shildi",tm:'2 kun oldin',u:false}];
+const ENOTIFS=[{ic:'🎓',bg:'#EEE9FF',t:'<b>Jasur Toshmatov</b> Call-markaz operatoriga ariza berdi',tm:'15 daqiqa oldin',u:true},{ic:'🎓',bg:'#EEE9FF',t:"<b>Bobur Nazarov</b> Yuk ko'taruvchiga ariza berdi",tm:'1 soat oldin',u:true},{ic:'👁️',bg:'#FEF3E2',t:'Vakansiyangizni <b>47 ta talaba</b> ko\'rdi',tm:'Bugun',u:false},{ic:'💡',bg:'#DCFCE7',t:'Premium tarifda <b>3x ko\'proq</b> ariza oling',tm:'Kecha',u:false}];
+
+let S={role:'',saved:new Set(),applied:new Set(),stack:[],curJob:null,curApp:null,maF:'all',asF:'all',catF:'',regF:'',empJobs:[...EJ],myApps:[...MY_APPS],lRole:'seeker',rRole:'seeker',userName:'',compName:''};
+
+function show(id){document.querySelectorAll('.page').forEach(p=>{p.classList.add('hidden');p.classList.remove('back')});const el=document.getElementById('pg-'+id);if(el)el.classList.remove('hidden','back')}
+function nav(id){S.stack=[];show(id);onShow(id)}
+function push(id,from){S.stack.push(from);show(id);onShow(id)}
+function goBack(){const p=S.stack.pop();if(p){show(p);onShow(p)}else show(S.role==='employer'?'emp-home':'home')}
+function sNav(tab){S.stack=[];show(tab);onShow(tab)}
+function eNav(tab){S.stack=[];show(tab);onShow(tab)}
+function onShow(id){
+  if(id==='home')renderHome();
+  if(id==='jobs')renderJobs();
+  if(id==='saved')renderSaved();
+  if(id==='my-apps')renderMA();
+  if(id==='notif')renderNotif();
+  if(id==='emp-home')renderEmpHome();
+  if(id==='emp-vacancies')renderEVac();
+  if(id==='emp-applicants')renderEApps();
+  if(id==='emp-notif')renderENotif();
+  if(id==='search'){const i=document.getElementById('s-inp');if(i){i.value='';document.getElementById('s-res').innerHTML='';document.getElementById('s-empty').classList.remove('hidden');setTimeout(()=>{try{i.focus()}catch(e){}},150)}}
+}
+function enterAs(role){S.role=role;nav(role==='seeker'?'home':'emp-home');onShow(role==='seeker'?'home':'emp-home')}
+function lRole(btn,r){S.lRole=r;document.querySelectorAll('#l-seg .seg-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function rRole(btn,r){S.rRole=r;document.querySelectorAll('#r-seg .seg-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('r-uni-g').style.display=r==='seeker'?'block':'none';document.getElementById('r-comp-g').style.display=r==='employer'?'block':'none'}
+function doLogin(){const ph=document.getElementById('l-ph').value.trim(),pw=document.getElementById('l-pw').value.trim();if(!ph||!pw){toast('Maydonlarni to\'ldiring!');return}S.role=S.lRole;toast("Xush kelibsiz! 👋");setTimeout(()=>nav('role'),700)}
+function tgLogin(){toast('Telegram orqali kirish...');setTimeout(()=>nav('role'),800)}
+function doRegister(){const nm=document.getElementById('r-nm').value.trim();if(!nm){toast('Ismingizni kiriting!');return}S.userName=nm+' '+(document.getElementById('r-sn').value||'');S.compName=document.getElementById('r-co')?.value||'Mening kompaniyam';S.role=S.rRole;const av=document.getElementById('s-avbtn');if(av)av.textContent=nm[0].toUpperCase();const sp=document.getElementById('s-pav');if(sp)sp.textContent=nm[0].toUpperCase();const pn=document.getElementById('s-pname');if(pn)pn.textContent=S.userName;const ep=document.getElementById('e-pname');if(ep)ep.textContent=S.compName;toast("Muvaffaqiyatli ro'yxatdan o'tdingiz! 🎉");setTimeout(()=>nav('role'),800)}
+
+function tc(t){if(['IT','Remote','Online'].includes(t))return 'tb';if(t==='Yarim stavka')return 'tp';if(["Erkin grafik","Bonus"].includes(t))return 'tg';if(["Smenali","Dam olish kunlari"].includes(t))return 'to';if(["Ta'lim","Dizayn"].includes(t))return 'ty';return 'tp'}
+function jCard(j){const sv=S.saved.has(j.id),ap=S.applied.has(j.id);return`<div class="jcard" onclick="openJob(${j.id})"><div class="jtop"><div class="clogo" style="background:${j.bg}">${j.logo}</div><div style="flex:1;min-width:0"><div class="jtitle">${j.title}</div><div class="jcomp">${j.company} • ${j.loc}</div></div>${ap?'<span class="tag tg" style="flex-shrink:0;white-space:nowrap">✓ Yuborildi</span>':''}</div><div class="jtags">${j.tags.slice(0,3).map(t=>`<span class="tag ${tc(t)}">${t}</span>`).join('')}</div><div class="jfoot"><div class="sal">${j.sal} so'm</div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--tx3);font-weight:600">${j.time}</span><button class="hbtn${sv?' sv':''}" onclick="event.stopPropagation();toggleSave(${j.id},this)"><i class="ti ti-heart"></i></button></div></div></div>`}
+function renderHome(){let list=S.catF?JOBS.filter(j=>j.cat&&j.cat.toLowerCase().includes(S.catF.toLowerCase())):JOBS;document.getElementById('home-jobs').innerHTML=list.slice(0,4).map(jCard).join('')}
+function renderJobs(){let list=S.regF?JOBS.filter(j=>j.region===S.regF):JOBS;document.getElementById('jobs-list').innerHTML=list.map(jCard).join('')}
+function catF(el,c){S.catF=c;document.querySelectorAll('.cat-row .chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderHome()}
+function regF(el,r){S.regF=r;document.querySelectorAll('#pg-jobs .fchip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderJobs()}
+function toggleSave(id,btn){if(S.saved.has(id)){S.saved.delete(id);btn.classList.remove('sv');toast('Olib tashlandi')}else{S.saved.add(id);btn.classList.add('sv');toast('Saqlangan ✓')}}
+function renderSaved(){const list=JOBS.filter(j=>S.saved.has(j.id)),el=document.getElementById('saved-list'),em=document.getElementById('saved-empty');if(!list.length){el.innerHTML='';em.classList.remove('hidden')}else{em.classList.add('hidden');el.innerHTML=list.map(jCard).join('')}}
+function renderMA(){const sc={Yuborildi:{cls:'sp-new',p:25,c:'var(--p)'},"Ko'rildi":{cls:'sp-view',p:50,c:'var(--y)'},'Qabul qilindi':{cls:'sp-ok',p:100,c:'var(--g)'},'Rad etildi':{cls:'sp-no',p:0,c:'var(--r)'}};const filt=S.maF==='all'?S.myApps:S.myApps.filter(a=>a.status===S.maF);document.getElementById('ma-list').innerHTML=filt.map(a=>{const j=JOBS.find(x=>x.id===a.jobId);if(!j)return'';const s=sc[a.status]||sc['Yuborildi'];return`<div class="myapp"><div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:11px"><div class="clogo" style="background:${j.bg};width:42px;height:42px">${j.logo}</div><div style="flex:1"><div class="jtitle">${j.title}</div><div class="jcomp">${j.company} • ${j.loc}</div></div><span class="status-pill ${s.cls}">${a.status}</span></div><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;color:var(--tx3);font-weight:600">${a.date}</span><span style="font-size:11px;font-weight:700;color:${s.c}">${s.p===100?'🎉 ':''}${s.p}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${s.p}%;background:${s.c}"></div></div></div>`}).join('')||'<div class="empty"><i class="ti ti-file-text"></i><p>Bu toifada ariza yo\'q</p></div>'}
+function maF(el,f){S.maF=f;document.querySelectorAll('#pg-my-apps .fchip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderMA()}
+function openJob(id){const j=JOBS.find(x=>x.id===id);if(!j)return;S.curJob=id;['logo','title','comp','comp2','loc','sal','sch','req','cond'].forEach(k=>{const el=document.getElementById('d-'+k);if(el)el.textContent=k==='logo'?j.logo:k==='comp'||k==='comp2'?j.company:k==='loc'?j.loc:k==='sal'?j.sal+" so'm":k==='sch'?j.sch:k==='title'?j.title:k==='req'?j.req:j.cond});document.getElementById('d-tags').innerHTML=j.tags.map(t=>`<span class="d-tag">${t}</span>`).join('');const ab=document.getElementById('apply-btn');if(S.applied.has(id)){ab.textContent='Ariza yuborildi ✓';ab.style.background='var(--g)'}else{ab.textContent='Ariza yuborish';ab.style.background='var(--p)'}const sb=document.getElementById('d-save-btn');S.saved.has(id)?sb.classList.add('sv'):sb.classList.remove('sv');const from=document.querySelector('.page:not(.hidden)')?.id?.replace('pg-','');push('detail',from)}
+function applyJob(){if(S.applied.has(S.curJob)){toast('Allaqachon ariza yuborilgan!');return}S.applied.add(S.curJob);S.myApps.unshift({jobId:S.curJob,status:'Yuborildi',date:'Bugun',p:25});const ab=document.getElementById('apply-btn');ab.textContent='Ariza yuborildi ✓';ab.style.background='var(--g)';toast("Arizangiz yuborildi! Kompaniya siz bilan bog'lanadi 📬")}
+function toggleSaveD(){const id=S.curJob,sb=document.getElementById('d-save-btn');if(S.saved.has(id)){S.saved.delete(id);sb.classList.remove('sv');toast('Olib tashlandi')}else{S.saved.add(id);sb.classList.add('sv');toast('Saqlangan ✓')}}
+function renderNotif(){document.getElementById('notif-list').innerHTML=NOTIFS.map(n=>`<div class="notif${n.u?' unread':''}" onclick="toast('O\'qildi')"><div class="nicon" style="background:${n.bg}">${n.ic}</div><div style="flex:1"><div class="ntxt">${n.t}</div><div class="ntime">${n.tm}</div></div>${n.u?'<div class="ndot"></div>':''}</div>`).join('')}
+function renderENotif(){document.getElementById('e-notif-list').innerHTML=ENOTIFS.map(n=>`<div class="notif${n.u?' unread':''}" onclick="toast('O\'qildi')"><div class="nicon" style="background:${n.bg}">${n.ic}</div><div style="flex:1"><div class="ntxt">${n.t}</div><div class="ntime">${n.tm}</div></div>${n.u?'<div class="ndot"></div>':''}</div>`).join('')}
+function doSearch(v){const r=document.getElementById('s-res'),e=document.getElementById('s-empty');if(!v.trim()){r.innerHTML='';e.classList.remove('hidden');return}const found=JOBS.filter(j=>j.title.toLowerCase().includes(v.toLowerCase())||j.company.toLowerCase().includes(v.toLowerCase())||j.loc.toLowerCase().includes(v.toLowerCase()));e.classList.add('hidden');r.innerHTML=found.length?found.map(jCard).join(''):`<div class="empty"><i class="ti ti-search"></i><p>"${v}" topilmadi</p></div>`}
+function renderEmpHome(){S.empJobs.slice(0,2).forEach(j=>{});document.getElementById('e-jobs-prev').innerHTML=S.empJobs.slice(0,2).map(j=>`<div class="jcard" onclick="eNav('emp-vacancies')"><div class="jtop"><div class="clogo" style="background:var(--gl)">${j.logo}</div><div style="flex:1"><div class="jtitle">${j.title}</div><div class="jcomp">${j.apps} ariza • ${j.views} ko'rish</div></div><span class="tag ${j.active?'tg':'to'}">${j.active?'Aktiv':'Yopiq'}</span></div></div>`).join('');document.getElementById('e-apps-prev').innerHTML=APPS.slice(0,3).map(a=>`<div class="appcard" onclick="openApp(${a.id})"><div class="apav" style="background:var(--pl);color:var(--p)">${a.init}</div><div style="flex:1;min-width:0"><div class="apname">${a.name}</div><div class="apuni">${a.uni} • ${a.job}</div></div><div class="sdot ${a.status==='new'?'dn':a.status==='ok'?'dok':'drej'}"></div></div>`).join('')}
+function renderEVac(){document.getElementById('e-vac-full').innerHTML=S.empJobs.map(j=>`<div class="jcard" style="margin-bottom:12px"><div class="jtop"><div class="clogo" style="background:var(--gl)">${j.logo}</div><div style="flex:1"><div class="jtitle">${j.title}</div><div class="jcomp">${j.apps} ariza • ${j.views} ko'rish</div></div></div><div class="jfoot"><span class="tag ${j.active?'tg':'to'}">${j.active?'Aktiv':'Yopiq'}</span><div style="display:flex;gap:8px"><button class="hbtn" onclick="toast('Tahrirlash...')"><i class="ti ti-edit" style="color:var(--p)"></i></button><button class="hbtn" onclick="togVac(${j.id},${j.active})"><i class="ti ti-${j.active?'eye-off':'eye'}" style="color:var(--tx2)"></i></button><button class="hbtn" onclick="delVac(${j.id})"><i class="ti ti-trash" style="color:var(--r)"></i></button></div></div></div>`).join('')||'<div class="empty"><i class="ti ti-briefcase"></i><p>Hozircha vakansiya yo\'q</p></div>'}
+function togVac(id,active){const j=S.empJobs.find(x=>x.id===id);if(j){j.active=!active;renderEVac();toast(j.active?'Vakansiya ochildi':'Vakansiya yopildi')}}
+function delVac(id){S.empJobs=S.empJobs.filter(x=>x.id!==id);renderEVac();toast("Vakansiya o'chirildi")}
+function renderEApps(){const filt=S.asF==='all'?APPS:APPS.filter(a=>a.status===S.asF);document.getElementById('e-apps-full').innerHTML=filt.map(a=>`<div class="appcard" onclick="openApp(${a.id})"><div class="apav" style="background:var(--pl);color:var(--p)">${a.init}</div><div style="flex:1;min-width:0"><div class="apname">${a.name}</div><div class="apuni">${a.uni}</div><div style="font-size:11px;color:var(--p);font-weight:700;margin-top:2px">${a.job}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><div class="sdot ${a.status==='new'?'dn':a.status==='ok'?'dok':'drej'}"></div><span style="font-size:10px;color:var(--tx3);font-weight:700">${a.status==='new'?'Yangi':a.status==='ok'?'Qabul':'Rad'}</span></div></div>`).join('')||'<div class="empty"><i class="ti ti-users"></i><p>Bu toifada ariza yo\'q</p></div>'}
+function asF(el,f){S.asF=f;document.querySelectorAll('#pg-emp-applicants .fchip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderEApps()}
+function openApp(id){const a=APPS.find(x=>x.id===id);if(!a)return;S.curApp=id;['av','name','uni','uni2','job','ph','about'].forEach(k=>{const el=document.getElementById('apd-'+k);if(el)el.textContent=k==='av'?a.init:k==='name'?a.name:k==='uni'||k==='uni2'?a.uni:k==='job'?a.job:k==='ph'?a.ph:a.about});document.getElementById('apd-date').textContent='Yuborilgan: '+a.date;document.getElementById('apd-skills').innerHTML=a.skills.map(s=>`<span class="skill-tag">${s}</span>`).join('');const ab=document.getElementById('acc-btn'),rb=document.getElementById('rej-btn');if(a.status==='ok'){ab.textContent='✓ Qabul qilindi';ab.style.opacity='.5';ab.style.pointerEvents='none'}else{ab.textContent='✓ Qabul';ab.style.opacity='1';ab.style.pointerEvents='auto'}if(a.status==='rej'){rb.textContent='✗ Rad etildi';rb.style.opacity='.5';rb.style.pointerEvents='none'}else{rb.textContent='✗ Rad';rb.style.opacity='1';rb.style.pointerEvents='auto'}const from=document.querySelector('.page:not(.hidden)')?.id?.replace('pg-','');push('app-detail',from)}
+function acceptApp(){const a=APPS.find(x=>x.id===S.curApp);if(a)a.status='ok';const ab=document.getElementById('acc-btn');ab.textContent='✓ Qabul qilindi';ab.style.opacity='.5';ab.style.pointerEvents='none';const rb=document.getElementById('rej-btn');rb.textContent='✗ Rad';rb.style.opacity='1';rb.style.pointerEvents='auto';toast('Ariza qabul qilindi! Talabaga xabar yuborildi 🎉')}
+function rejectApp(){const a=APPS.find(x=>x.id===S.curApp);if(a)a.status='rej';const rb=document.getElementById('rej-btn');rb.textContent='✗ Rad etildi';rb.style.opacity='.5';rb.style.pointerEvents='none';const ab=document.getElementById('acc-btn');ab.textContent='✓ Qabul';ab.style.opacity='1';ab.style.pointerEvents='auto';toast('Ariza rad etildi')}
+function postJob(){const t=document.getElementById('f-title').value.trim();if(!t){toast('Ish nomini kiriting!');return}S.empJobs.unshift({id:Date.now(),title:t,apps:0,views:0,active:true,logo:'📋'});toast('Vakansiya joylashtirildi! ✅');setTimeout(()=>{goBack();renderEVac()},700)}
+
+let _tt;
+function toast(msg){clearTimeout(_tt);const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');_tt=setTimeout(()=>t.classList.remove('on'),2800)}
+
+show('splash');
+</script>
+</body>
+</html>
